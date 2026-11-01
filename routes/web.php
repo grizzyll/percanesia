@@ -45,3 +45,6 @@ Route::get('/demo-isi-keranjang', function () {
 
     return redirect()->route('cart.index');
 });
+
+// Route lama (halaman utama, about, contact, katalog, dst.)
+require __DIR__.'/web_lama.php';
