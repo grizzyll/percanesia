@@ -4,6 +4,9 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Tabel products sudah dibuat oleh 2026_09_23_110427_create_products_table.
+// Migrasi ini hanya MENAMBAH kolom yang dibutuhkan keranjang (slug, is_active),
+// dan tetap membuat tabelnya bila belum ada (instalasi yang melewati migrasi lama).
 return new class extends Migration
 {
     public function up(): void
@@ -24,7 +27,7 @@ return new class extends Migration
 
         Schema::table('products', function (Blueprint $table) {
             if (! Schema::hasColumn('products', 'slug')) {
-                $table->string('slug')->nullable();
+                $table->string('slug')->nullable()->unique()->after('name');
             }
             if (! Schema::hasColumn('products', 'is_active')) {
                 $table->boolean('is_active')->default(true);
@@ -34,6 +37,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // dibiarkan kosong supaya tabel products dari migrasi pertama tidak ikut terhapus
+        // Sengaja kosong: tabel products dimiliki migrasi 2026_09_23_110427.
     }
 };
