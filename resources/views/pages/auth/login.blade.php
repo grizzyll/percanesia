@@ -11,6 +11,10 @@
             <div class="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
                 <div class="max-w-sm w-full mx-auto space-y-6">
                     
+                    <a href="{{ url('/') }}" class="inline-block" aria-label="Percanesia - Beranda">
+                        <img src="{{ asset('images/logo-percanesia.png') }}" alt="Percanesia" width="1200" height="489" class="h-14 w-auto">
+                    </a>
+
                     <div>
                         <h1 class="text-3xl font-serif text-[#2C3A3F] font-normal">
                             Welcome Back!
@@ -18,12 +22,19 @@
                         <p class="text-xs sm:text-sm text-stone-500 font-light mt-1.5">
                             Masuk untuk melanjutkan pesanan Anda.
                         </p>
+                        <p class="text-[11px] text-stone-400 font-light mt-1">Admin toko juga masuk lewat halaman ini.</p>
                     </div>
 
                     {{-- Pesan Notifikasi (Misal diarahkan dari Checkout) --}}
                     @if(session('info'))
                         <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
                             {{ session('info') }}
+                        </div>
+                    @endif
+
+                    @if(session('success'))
+                        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+                            {{ session('success') }}
                         </div>
                     @endif
 

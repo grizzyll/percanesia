@@ -11,7 +11,18 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
+        // Sudah login? Tidak perlu lihat halaman masuk lagi.
+        if (Auth::check()) {
+            return redirect($this->homeFor(Auth::user()));
+        }
+
         return view('pages.auth.login');
+    }
+
+    /** Tujuan setelah login: admin ke panel admin, pelanggan ke beranda toko. */
+    private function homeFor(User $user): string
+    {
+        return $user->role === 'admin' ? route('admin.dashboard') : route('home');
     }
 
     /**
@@ -29,13 +40,14 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
-            // Jika yang login adalah ADMIN -> langsung ke Dashboard Admin
-            if (Auth::user()->role === 'admin') {
-                return redirect()->intended('/admin/dashboard');
+            $user = Auth::user();
+
+            // ADMIN -> panel admin. PELANGGAN -> halaman yang tadi dituju (mis. checkout), atau beranda.
+            if ($user->role === 'admin') {
+                return redirect()->intended(route('admin.dashboard'));
             }
 
-            // Jika yang login adalah PELANGGAN -> kembali ke Checkout jika tadi mau order
-            return redirect()->intended('/checkout');
+            return redirect()->intended(route('home'))->with('success', 'Selamat datang kembali, ' . $user->name . '!');
         }
 
         return back()->with('error', 'Email atau password yang Anda masukkan salah.')->withInput();
@@ -43,6 +55,10 @@ class AuthController extends Controller
 
     public function showRegister()
     {
+        if (Auth::check()) {
+            return redirect($this->homeFor(Auth::user()));
+        }
+
         return view('pages.auth.register');
     }
 
@@ -69,7 +85,10 @@ class AuthController extends Controller
         // Otomatis login setelah register
         Auth::login($user);
 
-       return redirect()->route('checkout.index')->with('success', 'Akun berhasil dibuat! Silakan lanjutkan pesanan Anda.');
+        // Kalau keranjang sudah berisi, langsung lanjut checkout. Kalau belum, ke beranda.
+        $tujuan = \App\Models\Cart::current()->itemCount() > 0 ? route('checkout.index') : route('home');
+
+        return redirect()->intended($tujuan)->with('success', 'Akun berhasil dibuat! Selamat datang di Percanesia.');
     }
 
     public function logout(Request $request)

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Percanesia Studio</title>
+    @include('partials.favicon')
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +37,8 @@
         <div class="space-y-8">
             {{-- Logo --}}
             <div>
-                <a href="{{ url('/') }}" class="text-2xl font-serif text-[#2D1F25] font-medium tracking-tight">
-                    Percanesia
+                <a href="{{ url('/') }}" class="inline-block" aria-label="Percanesia - Lihat toko">
+                    <img src="{{ asset('images/logo-percanesia.png') }}" alt="Percanesia" width="1200" height="489" class="h-12 w-auto">
                 </a>
                 <span class="block text-[10px] uppercase font-mono tracking-widest text-[#B86B7F] mt-1 font-bold">
                     Admin Panel Studio
@@ -90,13 +91,16 @@
                     <i class="fa-solid fa-user-tie"></i>
                 </div>
                 <div>
-                    <p class="text-xs font-bold text-[#2D1F25]">Admin Percanesia</p>
+                    <p class="text-xs font-bold text-[#2D1F25] truncate max-w-[9rem]">{{ Auth::user()->name ?? 'Admin Percanesia' }}</p>
                     <p class="text-[11px] text-[#5A4950]/70">Studio Malang</p>
                 </div>
             </div>
-            <a href="{{ url('/') }}" class="block text-center text-xs text-[#B86B7F] hover:text-red-600 transition py-1 font-medium">
-                Keluar ke Beranda &rarr;
-            </a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="w-full text-center text-xs text-[#B86B7F] hover:text-red-600 transition py-1 font-medium">
+                    Keluar (Logout) &rarr;
+                </button>
+            </form>
         </div>
     </aside>
 

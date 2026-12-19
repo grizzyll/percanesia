@@ -4,7 +4,9 @@
             
             <!-- Col 1: Brand & Slogan -->
             <div class="md:col-span-5 space-y-4">
-                <h3 class="text-2xl font-serif tracking-tight text-white font-normal">Percanesia</h3>
+                <a href="{{ url('/') }}" class="inline-block" aria-label="Percanesia - Beranda">
+                    <img src="{{ asset('images/logo-percanesia-putih.png') }}" alt="Percanesia" width="1200" height="489" class="h-16 w-auto">
+                </a>
                 <p class="text-white/80 text-xs sm:text-sm font-light leading-relaxed max-w-sm">
                     Made from leftover fabrics, <br>
                     Made for a better tomorrow.

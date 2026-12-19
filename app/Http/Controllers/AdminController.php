@@ -58,7 +58,7 @@ class AdminController extends Controller
             'kategori'  => 'required|string|max:100',
             'harga'     => 'required|numeric|min:0',
             'stok'      => 'required|integer|min:0',
-            'foto'      => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'foto'      => 'nullable|image|mimes:jpeg,png,jpg,webp|max:20480',
             'deskripsi' => 'nullable|string',
         ]);
 

@@ -7,7 +7,7 @@
     </div>
 
     {{-- 2. MAIN NAVBAR --}}
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between">
         
         {{-- Sisi Kiri: Hamburger Button (Khusus Mobile) + Brand Logo --}}
         <div class="flex items-center gap-3">
@@ -22,8 +22,9 @@
             </button>
 
             {{-- Brand Logo --}}
-            <a href="{{ url('/') }}" class="text-2xl sm:text-3xl font-serif text-[#2C3A3F] font-medium tracking-tight">
-                Percanesia
+            <a href="{{ url('/') }}" class="flex items-center shrink-0" aria-label="Percanesia - Beranda">
+                <img src="{{ asset('images/logo-percanesia.png') }}" alt="Percanesia" width="1200" height="489"
+                     class="h-10 sm:h-12 w-auto">
             </a>
         </div>
 
@@ -128,14 +129,17 @@
                             </button>
                         </form>
                     @else
-                        <a href="{{ url('/admin/dashboard') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-stone-700 hover:bg-[#FAF7F2] hover:text-[#2C3A3F]">
-                            <svg class="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                            <span>Dashboard Admin</span>
-                        </a>
-
-                        <a href="{{ url('/login') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-stone-700 hover:bg-[#FAF7F2] hover:text-[#2C3A3F]">
+                        <div class="px-4 py-2 border-b border-[#EBE5DC] text-[11px]">
+                            <p class="font-bold text-[#2C3A3F]">Halo, selamat datang!</p>
+                            <p class="text-stone-400">Masuk untuk checkout lebih cepat.</p>
+                        </div>
+                        <a href="{{ route('login') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-stone-700 hover:bg-[#FAF7F2] hover:text-[#2C3A3F]">
                             <svg class="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
-                            <span>Login Akun</span>
+                            <span>Masuk</span>
+                        </a>
+                        <a href="{{ route('register') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-stone-700 hover:bg-[#FAF7F2] hover:text-[#2C3A3F]">
+                            <svg class="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                            <span>Daftar Akun Baru</span>
                         </a>
                     @endauth
                 </div>
@@ -179,9 +183,18 @@
                 <span>Keranjang Belanja</span>
                 <span class="bg-[#2C3A3F] text-white text-[10px] px-2 py-0.5 rounded-full">{{ \App\Models\Cart::current()->itemCount() }} Item</span>
             </a>
-            <a href="{{ url('/admin/dashboard') }}" class="py-2 text-[#C07A65] font-semibold">
-                Masuk ke Dashboard Admin &rarr;
-            </a>
+            @auth
+                @if (Auth::user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="py-2 text-[#C07A65] font-semibold">Panel Admin Studio &rarr;</a>
+                @endif
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="py-2 text-red-600 text-left w-full">Keluar ({{ Auth::user()->name }})</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="py-2 text-[#2C3A3F]">Masuk</a>
+                <a href="{{ route('register') }}" class="py-2 text-[#C07A65] font-semibold">Daftar Akun Baru &rarr;</a>
+            @endauth
         </div>
     </div>
 

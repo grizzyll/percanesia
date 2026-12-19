@@ -28,22 +28,24 @@ Route::get('/katalog/detail/{id}', [KatalogController::class, 'detail'])->name('
 
 // 3. Autentikasi (Login, Register & Logout)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login/process', [AuthController::class, 'processLogin'])->name('login.process');
+Route::post('/login/process', [AuthController::class, 'processLogin'])->name('login.process')->middleware('throttle:10,1');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register/process', [AuthController::class, 'processRegister'])->name('register.process');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// 4. Admin Panel Studio
-Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
-Route::get('/admin/produk', [AdminController::class, 'produk'])->name('admin.produk');
-Route::get('/admin/pesanan', [AdminController::class, 'pesanan'])->name('admin.pesanan');
-Route::get('/admin/pesan-masuk', [AdminController::class, 'pesanMasuk'])->name('admin.pesan_masuk');
-Route::post('/admin/produk/store', [AdminController::class, 'storeProduct'])->name('admin.produk.store');
-Route::patch('/admin/produk/{product}/stock', [AdminController::class, 'updateStock'])->name('admin.produk.stock');
-Route::delete('/admin/produk/{product}', [AdminController::class, 'destroyProduct'])->name('admin.produk.destroy');
-Route::patch('/admin/pesanan/{order}/status', [AdminController::class, 'updateOrderStatus'])->name('admin.pesanan.status');
-Route::patch('/admin/pesan-masuk/{message}/read', [AdminController::class, 'markMessageRead'])->name('admin.pesan_masuk.read');
-Route::delete('/admin/pesan-masuk/{message}', [AdminController::class, 'destroyMessage'])->name('admin.pesan_masuk.destroy');
+// 4. Admin Panel Studio (wajib login dan berperan admin)
+Route::middleware('admin')->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin/produk', [AdminController::class, 'produk'])->name('admin.produk');
+    Route::get('/admin/pesanan', [AdminController::class, 'pesanan'])->name('admin.pesanan');
+    Route::get('/admin/pesan-masuk', [AdminController::class, 'pesanMasuk'])->name('admin.pesan_masuk');
+    Route::post('/admin/produk/store', [AdminController::class, 'storeProduct'])->name('admin.produk.store');
+    Route::patch('/admin/produk/{product}/stock', [AdminController::class, 'updateStock'])->name('admin.produk.stock');
+    Route::delete('/admin/produk/{product}', [AdminController::class, 'destroyProduct'])->name('admin.produk.destroy');
+    Route::patch('/admin/pesanan/{order}/status', [AdminController::class, 'updateOrderStatus'])->name('admin.pesanan.status');
+    Route::patch('/admin/pesan-masuk/{message}/read', [AdminController::class, 'markMessageRead'])->name('admin.pesan_masuk.read');
+    Route::delete('/admin/pesan-masuk/{message}', [AdminController::class, 'destroyMessage'])->name('admin.pesan_masuk.destroy');
+});
 
 // 5. Keranjang, Checkout & Pembayaran (modul baru: keranjang, checkout, pembayaran/*, midtrans/notification)
 require __DIR__.'/checkout.php';
